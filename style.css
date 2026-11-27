@@ -653,13 +653,14 @@ section {
 }
 .skills-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 48px;
 }
 .skill-bars-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 48px;
+  align-items: start;
 }
 .skill-bar-item {
   display: flex;
@@ -1272,6 +1273,9 @@ footer a {
     grid-template-columns: 1fr;
   }
   .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .skill-bars-col {
     grid-template-columns: 1fr;
   }
   .hero-right {

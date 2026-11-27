@@ -40,75 +40,46 @@
   };
 
   /* ===================== DATA ===================== */
-  const skills = [
+  const skillGroups = [
     {
-      name: "C# / .NET",
-      pct: 90,
-      color: "linear-gradient(90deg,#4f46e5,#818cf8)",
+      title: "Languages",
+      items: ["C#", "JavaScript", "HTML / CSS", "Python", "C++", "Java"],
     },
     {
-      name: "ASP.NET Core / Web API",
-      pct: 88,
-      color: "linear-gradient(90deg,#6366f1,#ec4899)",
+      title: "Backend",
+      items: [
+        "ASP.NET Core / Web API",
+        "RESTful API",
+        "MVC",
+        "Entity Framework",
+        "Dapper",
+        "LINQ",
+        "Firebase",
+        "Stripe",
+      ],
+    },
+    { title: "Databases", items: ["SQL Server"] },
+    {
+      title: "Tools and Testing",
+      items: [
+        "Git",
+        "GitHub",
+        "Visual Studio",
+        "Bootstrap",
+        "Tailwind CSS",
+        "xUnit",
+      ],
     },
     {
-      name: "SQL Server",
-      pct: 85,
-      color: "linear-gradient(90deg,#06b6d4,#3b82f6)",
+      title: "Concepts",
+      items: [
+        "OOP",
+        "SOLID",
+        "Design Patterns",
+        "Data Structures",
+        "Algorithms",
+      ],
     },
-    {
-      name: "Entity Framework / Dapper",
-      pct: 82,
-      color: "linear-gradient(90deg,#f59e0b,#ef4444)",
-    },
-    {
-      name: "JavaScript / HTML / CSS",
-      pct: 75,
-      color: "linear-gradient(90deg,#ec4899,#f97316)",
-    },
-    {
-      name: "Python",
-      pct: 70,
-      color: "linear-gradient(90deg,#06b6d4,#6366f1)",
-    },
-    {
-      name: "Git & GitHub",
-      pct: 85,
-      color: "linear-gradient(90deg,#4f46e5,#06b6d4)",
-    },
-    {
-      name: "OOP / SOLID / Design Patterns",
-      pct: 88,
-      color: "linear-gradient(90deg,#f59e0b,#ec4899)",
-    },
-  ];
-
-  const chips = [
-    { name: "C#", color: "#818cf8" },
-    { name: "ASP.NET Core", color: "#6366f1" },
-    { name: "SQL Server", color: "#06b6d4" },
-    { name: "Entity Framework", color: "#22d3ee" },
-    { name: "Dapper", color: "#34d399" },
-    { name: "RESTful API", color: "#f472b6" },
-    { name: "MVC", color: "#a78bfa" },
-    { name: "LINQ", color: "#818cf8" },
-    { name: "xUnit", color: "#fb923c" },
-    { name: "Firebase", color: "#fbbf24" },
-    { name: "Stripe", color: "#60a5fa" },
-    { name: "JavaScript", color: "#f59e0b" },
-    { name: "Bootstrap", color: "#818cf8" },
-    { name: "Tailwind CSS", color: "#22d3ee" },
-    { name: "Python", color: "#6ee7b7" },
-    { name: "C++", color: "#f87171" },
-    { name: "Java", color: "#fca5a5" },
-    { name: "Git", color: "#f97316" },
-    { name: "GitHub", color: "#e2e8f0" },
-    { name: "Visual Studio", color: "#818cf8" },
-    { name: "Data Structures", color: "#c4b5fd" },
-    { name: "Algorithms", color: "#f472b6" },
-    { name: "OOP", color: "#6366f1" },
-    { name: "SOLID", color: "#34d399" },
-    { name: "Design Patterns", color: "#fbbf24" },
   ];
 
   const experience = [
@@ -170,7 +141,7 @@
     {
       emoji: "🚆",
       name: "TrainD",
-      desc: "Full-stack web and mobile app for train ticket booking, real-time tracking, and schedule management (Graduation Project). Integrated Stripe payment gateway processing $10K+ in pilot payments.",
+      desc: "Full-stack web and mobile app for train ticket booking, real-time tracking, and schedule management (Graduation Project). Integrated Stripe payment gateway for ticket payments.",
       tech: ["ASP.NET Core", "SQL Server", "Firebase", "Stripe", "RESTful API"],
       links: [
         { label: "GitHub →", href: "https://github.com/Train-D/back-end" },
@@ -179,19 +150,14 @@
     {
       emoji: "🎓",
       name: "College System",
-      desc: "MVC application for managing courses, instructors, and students with full CRUD operations for 500+ records. Reduced query execution time by 20% through indexing and stored procedures.",
+      desc: "MVC application for managing courses, instructors, and students with full CRUD operations, using Entity Framework, LINQ and SQL Server stored procedures.",
       tech: ["ASP.NET MVC", "Entity Framework", "SQL Server", "LINQ"],
-      links: [
-        {
-          label: "GitHub →",
-          href: "https://github.com/omarsalem33/ITI_Training",
-        },
-      ],
+      links: [],
     },
     {
       emoji: "📊",
       name: "Expansive Soil Stabilization Research DSS",
-      desc: "A Streamlit research prototype for predicting soil-stabilization responses, comparing regression models, explaining predictions with SHAP, exploring mixture trade-offs, generating a laboratory screening plan, and checking predictions against independent laboratory measurements.",
+      desc: "Freelance client project I designed and built for a master's researcher, for their soil-stabilization research. My role: I built the whole application in Python and Streamlit, including regression model comparison, SHAP explanations of predictions, mixture trade-off exploration, a laboratory screening plan, and validation against independent laboratory measurements. Data is handled in JSON and the app is deployed as a Streamlit app.",
       tech: ["Python", "Streamlit", "SHAP", "JSON"],
       links: [
         {
@@ -278,21 +244,12 @@
 
   render(
     "skillBars",
-    skills,
-    (s, i) => `
-    <div class="skill-bar-item reveal" ${stagger(i, 0.08)}>
-      <div class="skill-bar-header"><span>${esc(s.name)}</span><span style="color:var(--text-muted)">${s.pct}%</span></div>
-      <div class="skill-bar-bg" role="progressbar" aria-label="${esc(s.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}">
-        <div class="skill-bar-fill" data-pct="${s.pct}" data-bg="${esc(s.color)}"></div>
-      </div>
+    skillGroups,
+    (g, i) => `
+    <div class="skill-group reveal" ${stagger(i, 0.08)}>
+      <div class="chips-title">${esc(g.title)}</div>
+      <div class="chips-cloud">${g.items.map((n) => `<div class="chip">${esc(n)}</div>`).join("")}</div>
     </div>`,
-  );
-
-  render(
-    "chipsCloud",
-    chips,
-    (c) =>
-      `<div class="chip"><div class="chip-dot" data-bg="${esc(c.color)}"></div>${esc(c.name)}</div>`,
   );
 
   render(
@@ -537,7 +494,6 @@
   const revealEls = document.querySelectorAll(
     ".reveal,.reveal-left,.reveal-right",
   );
-  const bars = document.querySelectorAll(".skill-bar-item");
 
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -556,29 +512,9 @@
       { threshold: 0.12 },
     );
     revealEls.forEach((el) => revealObserver.observe(el));
-
-    const barObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const fill = e.target.querySelector(".skill-bar-fill");
-          if (fill) {
-            fill.style.width = `${fill.dataset.pct}%`;
-            fill.classList.add("animated");
-          }
-          obs.unobserve(e.target);
-        });
-      },
-      { threshold: 0.3 },
-    );
-    bars.forEach((el) => barObserver.observe(el));
   } else {
     // Old browsers: show everything immediately
     revealEls.forEach((el) => el.classList.add("revealed", "settled"));
-    bars.forEach((el) => {
-      const fill = el.querySelector(".skill-bar-fill");
-      if (fill) fill.style.width = `${fill.dataset.pct}%`;
-    });
   }
 
   /* ===================== NAV BURGER ===================== */
